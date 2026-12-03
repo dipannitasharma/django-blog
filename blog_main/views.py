@@ -1,4 +1,5 @@
 
+from django.http import HttpResponse
 from django.shortcuts import render
 
 from blogs.models import Category,Blog
@@ -12,3 +13,4 @@ def home(request):
                 'featured_post': featured_post,
                 'posts': posts}
     return render(request,'home.html',context)
+
