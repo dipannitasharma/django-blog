@@ -1,5 +1,8 @@
 from django.contrib import admin
-from .models import category,blog
+from .models import Category,Blog
 # Register your models here.
-admin.site.register(category)
-admin.site.register(blog)
+
+class BlogAdmin(admin.ModelAdmin):
+    prepopulated_fields = {'slug':('title',)}
+admin.site.register(Category)
+admin.site.register(Blog,BlogAdmin)
