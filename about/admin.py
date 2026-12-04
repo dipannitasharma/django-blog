@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from about.models import About
+from about.models import About, SocialLink
 
 # Register your models here.
 class AboutAdmin(admin.ModelAdmin):
@@ -14,3 +14,4 @@ class AboutAdmin(admin.ModelAdmin):
    
 
 admin.site.register(About, AboutAdmin)
+admin.site.register(SocialLink)
