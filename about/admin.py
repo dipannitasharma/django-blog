@@ -1,0 +1,16 @@
+from django.contrib import admin
+
+from about.models import About
+
+# Register your models here.
+class AboutAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        count = About.objects.all().count()
+        # Allow adding only if there are no existing About instances
+        if count == 0:
+            return True
+        return False
+        
+   
+
+admin.site.register(About, AboutAdmin)
