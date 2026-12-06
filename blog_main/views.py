@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.shortcuts import render
 
 from about.models import About
+from blog_main.forms import RegistrationForm
 from blogs.models import Category,Blog
 
 def home(request):
@@ -21,4 +22,8 @@ def home(request):
     return render(request,'home.html',context)
 
 def register(request):
-    return render(request,'register.html')
+    form = RegistrationForm()
+    context={
+        'form':form 
+    }
+    return render(request,'register.html',context)
