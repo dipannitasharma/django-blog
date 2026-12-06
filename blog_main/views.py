@@ -1,6 +1,6 @@
 
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 from about.models import About
 from blog_main.forms import RegistrationForm
@@ -22,7 +22,14 @@ def home(request):
     return render(request,'home.html',context)
 
 def register(request):
-    form = RegistrationForm()
+    if request.method == 'POST':
+        form=RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('register')
+    else:
+        form = RegistrationForm()
+
     context={
         'form':form 
     }
