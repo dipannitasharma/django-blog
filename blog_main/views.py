@@ -20,3 +20,5 @@ def home(request):
                 'posts': posts}
     return render(request,'home.html',context)
 
+def register(request):
+    return render(request,'register.html')
