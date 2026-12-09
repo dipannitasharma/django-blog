@@ -15,3 +15,9 @@ def dashboard(request):
     return render(request,'dashboard/dashboard.html',context)
 
 
+def categories(request):
+    categories = Category.objects.all()
+    context={
+        'categories':categories
+    }
+    return render(request,'dashboard/categories.html',context)
