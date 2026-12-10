@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.text import slugify
 from blogs.models import Category,Blog
 from django.contrib.auth.decorators import login_required
 from .forms import BlogPostForm, CategoryForm
@@ -62,13 +63,21 @@ def posts(request):
     return render(request,'dashboard/posts.html',context)
 
 def add_post(request):
-    if request.method=='POST':
+    if request.method == 'POST':
         form = BlogPostForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            post = form.save(commit=False) # temporarily saving the form
+            post.author = request.user
+            post.save()
+            title = form.cleaned_data['title']
+            post.slug = slugify(title) + '-'+str(post.id)
+            post.save()
             return redirect('posts')
+        else:
+            print('form is invalid')
+            print(form.errors)
     form = BlogPostForm()
-    context={
-        'form':form
+    context = {
+        'form': form,
     }
-    return render(request,'dashboard/add_post.html', context)
+    return render(request, 'dashboard/add_post.html', context)
