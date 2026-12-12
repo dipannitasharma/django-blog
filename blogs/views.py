@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, render
+from django.http import HttpResponseRedirect
 
 from blogs.models import Blog, Category, Comment
 from django.db.models import Q
@@ -19,9 +20,17 @@ def posts_by_category(request,category_id):
 
 def blogs(request,slug):
     single_blog = get_object_or_404(Blog,slug=slug,status='Published')
+    if request.method == 'POST':
+        comment=Comment()
+        comment.user=request.user
+        comment.blog=single_blog
+        comment.comment=request.POST.get('comment')
+        comment.save()
+        return HttpResponseRedirect(request.path_info)
     #comments
     comments =Comment.objects.filter(blog=single_blog).order_by('-created_at')
     comment_count = comments.count()
+    
     context = {
         'single_blog':single_blog,
         'comments':comments,
