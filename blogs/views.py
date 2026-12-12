@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, render
 
-from .models import Blog, Category
+from blogs.models import Blog, Category, Comment
 from django.db.models import Q
 
 # Create your views here.
@@ -19,8 +19,13 @@ def posts_by_category(request,category_id):
 
 def blogs(request,slug):
     single_blog = get_object_or_404(Blog,slug=slug,status='Published')
+    #comments
+    comments =Comment.objects.filter(blog=single_blog).order_by('-created_at')
+    comment_count = comments.count()
     context = {
         'single_blog':single_blog,
+        'comments':comments,
+        'comment_count':comment_count,
     }
     return render(request, 'blogs.html', context)
 
